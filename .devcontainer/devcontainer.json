@@ -1,6 +1,8 @@
 {
   "name": "g02a — The Platformer",
   "build": { "dockerfile": "Containerfile" },
+  // The reader's own folder, in a volume so that it outlives the container.
+  "mounts": ["source=g02a-practice,target=/root/g02a-practice,type=volume"],
   // The game's window opens in a desktop in your browser: port 6080 (desktop.sh).
   "forwardPorts": [6080],
   "portsAttributes": {

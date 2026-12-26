@@ -7,8 +7,8 @@
 # compile-time constants/types from <SDL2/SDL.h>, so the logic layer
 # needs no display and no SDL2 library at link time).
 #
-# Copy this file and fixtures/ into g02a-practice/, then run it from your
-# sources in g02a-practice/solution/:
+# Copy this file and fixtures/ into ~/g02a-practice/, then run it from your
+# sources in ~/g02a-practice/solution/:
 #
 #   bash ../test.sh
 
