@@ -17,21 +17,22 @@ before anything answers on it. Wait a few seconds and reload the tab. Still
 
 ## 2. Go back to the chapter
 
-Setup's next step is a folder of your own, where you write the chapter:
+Setup's next step is a folder of your own, `g02a-practice/`, where you write
+the chapter:
 
 ```bash
-mkdir mine
-cp -rL solution/libtci solution/gen_assets.sh mine/
-cd mine
+mkdir -p g02a-practice/solution
+cp -r test.sh fixtures g02a-practice/
+cp -rL solution/libtci solution/gen_assets.sh g02a-practice/solution/
+cd g02a-practice/solution
 make -C libtci re
 ```
 
-Every page after that works in `mine/`. The chapter:
+Every page after that works in `g02a-practice/solution/`. The chapter:
 https://thecodingidiot.com/en-GB/chapters/g02a-the-platformer/01-setup
 
-Starting on a later page? Copy the end of the page before yours instead of
-making an empty `mine/`, e.g. `cp -rL steps/04-sprites-and-input mine` to
-begin on page 05. The README's *Start at any page* lists them all.
+Starting on a later page? The README's *Start at any page* has the commands,
+which copy the end of the page before yours into `g02a-practice/solution/`.
 
 ## Or just play the finished game first
 

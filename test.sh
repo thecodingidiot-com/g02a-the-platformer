@@ -7,10 +7,10 @@
 # compile-time constants/types from <SDL2/SDL.h>, so the logic layer
 # needs no display and no SDL2 library at link time).
 #
-# Copy this file and fixtures/test-map.txt into your working directory,
-# build with 'make re', then run:
+# Copy this file and fixtures/ into g02a-practice/, then run it from your
+# sources in g02a-practice/solution/:
 #
-#   bash test.sh
+#   bash ../test.sh
 
 set -o pipefail
 
@@ -99,7 +99,7 @@ fi
 # ── build the SDL2-free logic tester ─────────────────────────────────────────
 
 if [[ ! -f "${FIXTURES}/test-map.txt" ]]; then
-    fail "fixtures/test-map.txt found" "keep the g02a-the-platformer clone alongside your working directory"
+    fail "fixtures/test-map.txt found" "copy fixtures/ from the g02a-the-platformer repo next to test.sh"
     exit 1
 fi
 cp "${FIXTURES}/test-map.txt" "$WORK_DIR/test-map.txt"
