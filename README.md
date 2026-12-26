@@ -23,7 +23,8 @@ opens. Three ways to use it, the same files each time:
 
   ```bash
   podman build -t tci-g02a .devcontainer          # or docker
-  podman run --rm -it -p 127.0.0.1:6080:6080 -v "$PWD:/work:Z" -w /work tci-g02a bash
+  podman run --rm -it -p 127.0.0.1:6080:6080 -v "$PWD:/work:Z" \
+    -v g02a-practice:/root/g02a-practice -w /work tci-g02a bash
   desktop.sh                                      # inside: the browser desktop
   make -C solution/libtci re && cd solution && bash gen_assets.sh && make re
   ./platformer ../fixtures/level1.txt
@@ -44,19 +45,18 @@ Working through g02a alongside the implementation pages? Build
 `platformer` step by step, then run the tester.
 
 You write the sources. Clone this repository — the tester, the levels,
-`libtci/` and the art generator come from it — and make your own folder
-inside it:
+`libtci/` and the art generator come from it — and make your own folder:
 
 ```bash
 git clone https://github.com/thecodingidiot-com/g02a-the-platformer.git
 cd g02a-the-platformer
-mkdir -p g02a-practice/solution
-cp -r test.sh fixtures g02a-practice/
-cp -rL solution/libtci solution/gen_assets.sh g02a-practice/solution/
-cd g02a-practice/solution
+mkdir -p ~/g02a-practice/solution
+cp -r test.sh fixtures ~/g02a-practice/
+cp -rL solution/libtci solution/gen_assets.sh ~/g02a-practice/solution/
+cd ~/g02a-practice/solution
 ```
 
-When your build is complete, from `g02a-practice/solution/`:
+When your build is complete, from `~/g02a-practice/solution/`:
 
 ```bash
 bash gen_assets.sh
@@ -76,11 +76,11 @@ it, from the repository's root (files of the same name there are
 overwritten):
 
 ```bash
-mkdir -p g02a-practice/solution
-cp -r test.sh fixtures g02a-practice/
-cp fixtures/level1.txt g02a-practice/solution/
-cp -rL steps/04-sprites-and-input/. g02a-practice/solution/
-cd g02a-practice/solution
+mkdir -p ~/g02a-practice/solution
+cp -r test.sh fixtures ~/g02a-practice/
+cp fixtures/level1.txt ~/g02a-practice/solution/
+cp -rL steps/04-sprites-and-input/. ~/g02a-practice/solution/
+cd ~/g02a-practice/solution
 make -C libtci re
 bash gen_assets.sh
 make re
