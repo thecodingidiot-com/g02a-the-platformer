@@ -43,15 +43,23 @@ work on your own machine as they always did.
 Working through g02a alongside the implementation pages? Build
 `platformer` step by step, then run the tester.
 
-Clone this repository — it carries everything needed, including the
-`libtci/` subdirectory with all library source:
+You write the sources. Clone this repository — the tester, the levels,
+`libtci/` and the art generator come from it — and make your own folder
+inside it:
 
 ```bash
-git clone https://github.com/thecodingidiot-com/g02a-the-platformer.git g02a-practice
+git clone https://github.com/thecodingidiot-com/g02a-the-platformer.git
+cd g02a-the-platformer
+mkdir -p g02a-practice/solution
+cp -r test.sh fixtures g02a-practice/
+cp -rL solution/libtci solution/gen_assets.sh g02a-practice/solution/
 cd g02a-practice/solution
-make -C libtci re
+```
+
+When your build is complete, from `g02a-practice/solution/`:
+
+```bash
 bash gen_assets.sh
-make re
 bash ../test.sh
 ```
 
@@ -63,15 +71,20 @@ All tests must pass before the chapter is complete.
 
 `steps/` holds the program as it stands at the end of each chapter page,
 so you can begin anywhere without having written the pages before it.
-To start on page 05, copy the end of page 04 and build it:
+To start on page 05, copy the end of page 04 into your own folder and build
+it, from the repository's root (files of the same name there are
+overwritten):
 
 ```bash
-cp -rL steps/04-sprites-and-input ~/g02a-from-page-05
-cd ~/g02a-from-page-05
+mkdir -p g02a-practice/solution
+cp -r test.sh fixtures g02a-practice/
+cp fixtures/level1.txt g02a-practice/solution/
+cp -rL steps/04-sprites-and-input/. g02a-practice/solution/
+cd g02a-practice/solution
 make -C libtci re
 bash gen_assets.sh
 make re
-./platformer ../g02a-practice/fixtures/level1.txt   # wherever your clone is
+./platformer level1.txt
 ```
 
 Page 01 starts from nothing but `libtci/`; pages 02 and 03 both start from
